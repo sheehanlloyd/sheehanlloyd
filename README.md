@@ -2,7 +2,7 @@
 
 <p align="center">
   🎓 Software Engineering @ University of Waterloo<br>
-  🤖 SWE Intern, Agentic AI @ Redcan.ai · 🚀 Founding Engineer @ Relet<br>
+  🤖 prev. SWE Intern, Agentic AI @ Redcan.ai · 🚀 Founding Engineer @ Relet<br>
   ⚙️ Full-stack & DevOps · 🔧 Systems programming
 </p>
 
