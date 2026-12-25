@@ -1,7 +1,7 @@
 <h1 align="center">Sheehan Lloyd</h1>
 
 <p align="center">
-  Incoming Software Engineering Intern @ Apple, Languages &amp; Runtimes (Swift Tooling &amp; Build)<br>
+  Incoming Software Engineering Intern @ Apple, Languages &amp; Runtimes (Swift Tooling &amp; Build), Winter 2027<br>
   Software Engineering @ University of Waterloo
 </p>
 
@@ -16,7 +16,7 @@ I wrote a debugger that runs programs backwards, so here is my timeline the same
 
 ```
 $ chronos replay sheehan
-[now]  incoming SWE intern @ Apple · Languages & Runtimes · Swift Tooling & Build
+[next] SWE intern @ Apple · Languages & Runtimes · Swift Tooling & Build · Winter 2027
 (chronos) reverse-continue
 [prev] SWE intern, agentic AI @ Redcan.ai
 (chronos) reverse-continue
