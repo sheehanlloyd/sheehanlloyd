@@ -1,57 +1,85 @@
-<h1 align="center">Hi there, I'm Sheehan Lloyd 👋</h1>
+<h1 align="center">Sheehan Lloyd</h1>
 
 <p align="center">
-  🎓 Software Engineering @ University of Waterloo<br>
-  🤖 prev. SWE Intern, Agentic AI @ Redcan.ai · 🚀 Founding Engineer @ Relet<br>
-  ⚙️ Full-stack & DevOps · 🔧 Systems programming
+  Incoming Software Engineering Intern @ Apple, Languages &amp; Runtimes (Swift Tooling &amp; Build)<br>
+  Software Engineering @ University of Waterloo
 </p>
 
 <p align="center">
   <a href="https://sheehanlloyd.com"><img src="https://img.shields.io/badge/WEBSITE-000000?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"></a>
-  <a href="https://www.linkedin.com/in/sheehan-lloyd-8969a518a/"><img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/sheehanlloyd/"><img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://sheehanlloyd.com/wp-content/uploads/2026/01/Sheehan_Lloyd-4.pdf"><img src="https://img.shields.io/badge/RESUME-E34F26?style=for-the-badge&logoColor=white" alt="Resume"></a>
   <a href="mailto:sheehan.lloyd@gmail.com"><img src="https://img.shields.io/badge/EMAIL-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
+I wrote a debugger that runs programs backwards, so here is my timeline the same way:
+
+```
+$ chronos replay sheehan
+[now]  incoming SWE intern @ Apple · Languages & Runtimes · Swift Tooling & Build
+(chronos) reverse-continue
+[prev] SWE intern, agentic AI @ Redcan.ai
+(chronos) reverse-continue
+[base] Software Engineering @ University of Waterloo
+(chronos) print interests
+compilers and debuggers · developer tools · distributed systems
+```
+
 ---
 
-## 🛠 Projects
+## Projects
 
 <table>
 <tr><td>
 
 ### [Chronos](https://github.com/sheehanlloyd/chronos) &nbsp; <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
 
-**A reverse-execution debugger for AArch64 Linux.** Set a breakpoint, run past a crash, then step *backwards* to the instruction that corrupted your pointer.
+**A reverse-execution debugger for AArch64 Linux.** It records a C program by single-stepping it under `ptrace`, keeps a checkpoint every 64 instructions, and goes backwards by restoring a checkpoint and replaying to the step you asked for. Reverse-step, reverse-continue to a breakpoint, or drag a timeline in the web UI.
 
-Built from raw `ptrace` up — software `BRK` breakpoints, DWARF line/type/CFI parsing, checkpoint-and-replay via clone injection, and a web UI with a scrubbable execution timeline. Seven crates, no external debugger dependencies.
+<a href="https://github.com/sheehanlloyd/chronos"><img src="https://raw.githubusercontent.com/sheehanlloyd/chronos/master/docs/img/live-reverse-demo.gif" width="720" alt="Chronos web UI: a breakpoint, two reverse continues and a drag on the execution timeline"></a>
 
-<sub>📐 [Architecture notes](https://github.com/sheehanlloyd/chronos/blob/master/docs/AARCH64.md) &nbsp;·&nbsp; ⏱ [Determinism model](https://github.com/sheehanlloyd/chronos/blob/master/docs/REPLAY.md)</sub>
+Built from raw `ptrace` up: software breakpoints, DWARF line and type parsing, checkpoints by injecting `clone` into the target. Every replayed step is compared against the recording in CI on an arm64 runner.
 
-</td></tr>
-<tr><td>
-
-### [Relet](https://relet.ca) &nbsp; <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"> <img src="https://img.shields.io/badge/private-30363D?style=flat-square&logo=github&logoColor=white" alt="Private"> &nbsp; *founding engineer*
-
-**Rental management for student housing landlords.** Property onboarding, tour scheduling, e-lease signing with generated PDFs, and rent tracking with automated payment collection — the full leasing lifecycle in one platform.
-
-<sub>Next.js 15 App Router · React 19 · TypeScript · PostgreSQL · Playwright E2E · CI/CD to production</sub>
+<sub>[How replay works](https://github.com/sheehanlloyd/chronos/blob/master/docs/REPLAY.md) · [What the tests check](https://github.com/sheehanlloyd/chronos/blob/master/docs/TESTING.md)</sub>
 
 </td></tr>
 <tr><td>
 
-### [WHOOP Second Wind](https://github.com/sheehanlloyd/whoop-secondwind) &nbsp; <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+### [Patchbeam](https://github.com/sheehanlloyd/Patchbeam) &nbsp; <img src="https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift">
 
-**An MCP server for athlete data.** Pulls WHOOP recovery, strain, and sleep alongside Google Calendar into an LLM tool surface, so an assistant can reason about training load against what's actually on your schedule.
+**A native Mac app that lives in the notch and turns a failing test into a checked patch.** Paste a traceback; it runs your coding agent in a separate Git worktree, runs your own check command, and shows the real exit code and diff. Nothing touches your branch until you click Apply.
 
-<sub>OAuth 2.0 · Model Context Protocol · REST APIs</sub>
+<a href="https://github.com/sheehanlloyd/Patchbeam"><img src="https://raw.githubusercontent.com/sheehanlloyd/Patchbeam/main/docs/media/hero.gif" width="720" alt="Patchbeam: a failing Python test, an agent editing in a separate worktree, the check going from exit 1 to exit 0"></a>
+
+</td></tr>
+<tr><td>
+
+### [Onyx](https://github.com/sheehanlloyd/Onyx) &nbsp; <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+
+**A local-first AI code editor for macOS, where models run on your own Mac.** A fork of Code - OSS with an agent added. What the model writes is a proposal drawn in pencil beside your code, and it only becomes ink when you accept it; every shell command asks first. The evaluation was registered before the data existed, and the results that went badly are published next to the ones that went well.
+
+</td></tr>
+<tr><td>
+
+### [EdgeMesh](https://github.com/sheehanlloyd/EdgeMesh) &nbsp; <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go">
+
+**A distributed edge proxy and cache with a Raft control plane written from the paper.** Configuration gets strong consistency, cached content gets eventual consistency, and the data plane keeps serving when the control plane is down. Consistent-hash peer caching, OpenTelemetry, Kubernetes, and reproducible chaos tests.
+
+</td></tr>
+<tr><td>
+
+### [Reachset](https://github.com/sheehanlloyd/reachset) &nbsp; <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+
+**What can this service account actually reach?** Ingests identities, credentials and grants from SaaS apps into one Postgres schema and computes, for every non-human identity, the resources it can reach and the delegation chain that gets it there. Blast radius, what-if revoke and least-privilege analyses on top.
 
 </td></tr>
 </table>
 
+<sub>Also: [WHOOP Second Wind](https://github.com/sheehanlloyd/whoop-secondwind), an MCP server for WHOOP recovery and calendar data · [Trunk](https://github.com/sheehanlloyd/trunk), an AI receptionist for trades businesses</sub>
+
 ---
 
-## 💻 Languages, Frameworks, and Tools
+## Toolbox
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
@@ -63,6 +91,9 @@ Built from raw `ptrace` up — software `BRK` breakpoints, DWARF line/type/CFI p
   <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="SQL">
   <img src="https://img.shields.io/badge/Lua-2C2D72?style=flat-square&logo=lua&logoColor=white" alt="Lua">
   <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift">
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML">
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS">
   <img src="https://img.shields.io/badge/Arduino-00979D?style=flat-square&logo=arduino&logoColor=white" alt="Arduino">
@@ -95,7 +126,7 @@ Built from raw `ptrace` up — software `BRK` breakpoints, DWARF line/type/CFI p
 
 ---
 
-## 📜 Certifications
+## Certifications
 
 <table width="100%">
   <tr>
@@ -133,6 +164,3 @@ Built from raw `ptrace` up — software `BRK` breakpoints, DWARF line/type/CFI p
 </table>
 
 <p align="center"><sub>Also: Fortinet NSE 1–3 · Azure AI Fundamentals · PCEP Entry-Level Python</sub></p>
-
----
-
