@@ -1,8 +1,10 @@
-<h1 align="center">Sheehan Lloyd</h1>
+<h1 align="center">Hi there, I'm Sheehan Lloyd 👋</h1>
 
 <p align="center">
-  Incoming Software Engineering Intern @ Apple, Languages &amp; Runtimes (Swift Tooling &amp; Build), Winter 2027<br>
-  Software Engineering @ University of Waterloo
+  🍎 Incoming SWE Intern @ Apple · Languages &amp; Runtimes (Swift Tooling &amp; Build) · Winter 2027<br>
+  🎓 Software Engineering @ University of Waterloo<br>
+  🤖 prev. SWE Intern, Agentic AI @ Redcan.ai<br>
+  🔧 Systems programming · ⚙️ Developer tools
 </p>
 
 <p align="center">
@@ -12,35 +14,20 @@
   <a href="mailto:sheehan.lloyd@gmail.com"><img src="https://img.shields.io/badge/EMAIL-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-I wrote a debugger that runs programs backwards, so here is my timeline the same way:
-
-```
-$ chronos replay sheehan
-[next] SWE intern @ Apple · Languages & Runtimes · Swift Tooling & Build · Winter 2027
-(chronos) reverse-continue
-[prev] SWE intern, agentic AI @ Redcan.ai
-(chronos) reverse-continue
-[base] Software Engineering @ University of Waterloo
-(chronos) print interests
-compilers and debuggers · developer tools · distributed systems
-```
-
 ---
 
-## Projects
+## 🛠 Projects
 
 <table>
 <tr><td>
 
 ### [Chronos](https://github.com/sheehanlloyd/chronos) &nbsp; <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
 
-**A reverse-execution debugger for AArch64 Linux.** It records a C program by single-stepping it under `ptrace`, keeps a checkpoint every 64 instructions, and goes backwards by restoring a checkpoint and replaying to the step you asked for. Reverse-step, reverse-continue to a breakpoint, or drag a timeline in the web UI.
+**A reverse-execution debugger for AArch64 Linux.** Set a breakpoint, run to the end, then step *backwards* to the instruction that changed your variable.
 
-<a href="https://github.com/sheehanlloyd/chronos"><img src="https://raw.githubusercontent.com/sheehanlloyd/chronos/master/docs/img/live-reverse-demo.gif" width="720" alt="Chronos web UI: a breakpoint, two reverse continues and a drag on the execution timeline"></a>
+Built from raw `ptrace` up: software `BRK` breakpoints, DWARF line and type parsing, checkpoint-and-replay via `clone` injection, and a web UI with a scrubbable execution timeline. Every replayed step is checked against the recording in CI on an arm64 runner.
 
-Built from raw `ptrace` up: software breakpoints, DWARF line and type parsing, checkpoints by injecting `clone` into the target. Every replayed step is compared against the recording in CI on an arm64 runner.
-
-<sub>[How replay works](https://github.com/sheehanlloyd/chronos/blob/master/docs/REPLAY.md) · [What the tests check](https://github.com/sheehanlloyd/chronos/blob/master/docs/TESTING.md)</sub>
+<sub>📐 [How replay works](https://github.com/sheehanlloyd/chronos/blob/master/docs/REPLAY.md) &nbsp;·&nbsp; ✅ [What the tests check](https://github.com/sheehanlloyd/chronos/blob/master/docs/TESTING.md)</sub>
 
 </td></tr>
 <tr><td>
@@ -49,37 +36,23 @@ Built from raw `ptrace` up: software breakpoints, DWARF line and type parsing, c
 
 **A native Mac app that lives in the notch and turns a failing test into a checked patch.** Paste a traceback; it runs your coding agent in a separate Git worktree, runs your own check command, and shows the real exit code and diff. Nothing touches your branch until you click Apply.
 
-<a href="https://github.com/sheehanlloyd/Patchbeam"><img src="https://raw.githubusercontent.com/sheehanlloyd/Patchbeam/main/docs/media/hero.gif" width="720" alt="Patchbeam: a failing Python test, an agent editing in a separate worktree, the check going from exit 1 to exit 0"></a>
+<sub>Swift · SwiftUI · Git worktrees · macOS 15+</sub>
 
 </td></tr>
 <tr><td>
 
 ### [Onyx](https://github.com/sheehanlloyd/Onyx) &nbsp; <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
 
-**A local-first AI code editor for macOS, where models run on your own Mac.** A fork of Code - OSS with an agent added. What the model writes is a proposal drawn in pencil beside your code, and it only becomes ink when you accept it; every shell command asks first. The evaluation was registered before the data existed, and the results that went badly are published next to the ones that went well.
+**A local-first AI code editor for macOS, where models run on your own Mac.** A fork of Code - OSS with an agent added: model edits are proposals you accept hunk by hunk, every shell command asks first, and the evaluation publishes its negative results next to the positive ones.
 
-</td></tr>
-<tr><td>
-
-### [EdgeMesh](https://github.com/sheehanlloyd/EdgeMesh) &nbsp; <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go">
-
-**A distributed edge proxy and cache with a Raft control plane written from the paper.** Configuration gets strong consistency, cached content gets eventual consistency, and the data plane keeps serving when the control plane is down. Consistent-hash peer caching, OpenTelemetry, Kubernetes, and reproducible chaos tests.
-
-</td></tr>
-<tr><td>
-
-### [Reachset](https://github.com/sheehanlloyd/reachset) &nbsp; <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-
-**What can this service account actually reach?** Ingests identities, credentials and grants from SaaS apps into one Postgres schema and computes, for every non-human identity, the resources it can reach and the delegation chain that gets it there. Blast radius, what-if revoke and least-privilege analyses on top.
+<sub>TypeScript · Electron · Ollama · pre-registered evaluation</sub>
 
 </td></tr>
 </table>
 
-<sub>Also: [WHOOP Second Wind](https://github.com/sheehanlloyd/whoop-secondwind), an MCP server for WHOOP recovery and calendar data · [Trunk](https://github.com/sheehanlloyd/trunk), an AI receptionist for trades businesses</sub>
-
 ---
 
-## Toolbox
+## 💻 Languages, Frameworks, and Tools
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
@@ -126,7 +99,7 @@ Built from raw `ptrace` up: software breakpoints, DWARF line and type parsing, c
 
 ---
 
-## Certifications
+## 📜 Certifications
 
 <table width="100%">
   <tr>
@@ -164,3 +137,5 @@ Built from raw `ptrace` up: software breakpoints, DWARF line and type parsing, c
 </table>
 
 <p align="center"><sub>Also: Fortinet NSE 1–3 · Azure AI Fundamentals · PCEP Entry-Level Python</sub></p>
+
+---
